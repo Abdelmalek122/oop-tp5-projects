@@ -1,0 +1,266 @@
+.app-root.dark-theme,
+.login-root.dark-theme,
+.app-dialog.dark-theme {
+    -fx-background-color: #111820;
+    -fx-text-fill: #E7EDF3;
+    -fx-control-inner-background: #1B2631;
+    -fx-control-inner-background-alt: #202D39;
+    -fx-base: #1B2631;
+    -fx-accent: #53B7B0;
+    -fx-focus-color: #53B7B0;
+}
+
+.dark-theme .main-area,
+.dark-theme .content-area,
+.dark-theme.page,
+.dark-theme .login-panel {
+    -fx-background-color: #111820;
+}
+
+.dark-theme .topbar,
+.dark-theme .card,
+.dark-theme .login-card,
+.dark-theme .login-hint,
+.dark-theme .overview-filter-card {
+    -fx-background-color: #1B2631;
+    -fx-border-color: #344351;
+}
+
+.dark-theme .page-title,
+.dark-theme .card-title,
+.dark-theme .login-title,
+.dark-theme .health-average,
+.dark-theme .average-value,
+.dark-theme .overview-stat-value,
+.dark-theme .hint-title,
+.dark-theme .field-label,
+.dark-theme .user-name {
+    -fx-text-fill: #E7EDF3;
+}
+
+.dark-theme .page-subtitle,
+.dark-theme .card-subtitle,
+.dark-theme .stat-title,
+.dark-theme .stat-caption,
+.dark-theme .field-hint,
+.dark-theme .form-hint,
+.dark-theme .count-label,
+.dark-theme .average-caption,
+.dark-theme .hint-caption,
+.dark-theme .table-placeholder,
+.dark-theme .user-role,
+.dark-theme .date-chip {
+    -fx-text-fill: #A9B7C4;
+}
+
+.dark-theme .date-chip {
+    -fx-background-color: #202D39;
+    -fx-border-color: #3B4A58;
+}
+
+.dark-theme .stat-number,
+.dark-theme .mini-number {
+    -fx-text-fill: #E7EDF3;
+}
+
+.dark-theme .mini-pass {
+    -fx-background-color: #213B31;
+}
+
+.dark-theme .mini-fail {
+    -fx-background-color: #442C2D;
+}
+
+.dark-theme .mini-pass .mini-number {
+    -fx-text-fill: #8AD2AB;
+}
+
+.dark-theme .mini-fail .mini-number {
+    -fx-text-fill: #F0A59B;
+}
+
+.dark-theme .mini-label,
+.dark-theme .level-count {
+    -fx-text-fill: #A9B7C4;
+}
+
+.dark-theme .text-field,
+.dark-theme .combo-box,
+.dark-theme .date-picker,
+.dark-theme .combo-box-base,
+.dark-theme .text-area,
+.dark-theme .overview-filter-card .combo-box {
+    -fx-background-color: #202D39;
+    -fx-control-inner-background: #202D39;
+    -fx-text-fill: #E7EDF3;
+    -fx-prompt-text-fill: #8393A1;
+    -fx-border-color: #3B4A58;
+}
+
+.dark-theme .text-field:hover,
+.dark-theme .combo-box:hover,
+.dark-theme .date-picker:hover {
+    -fx-border-color: #587080;
+}
+
+.dark-theme .text-field:focused,
+.dark-theme .combo-box:focused,
+.dark-theme .date-picker:focused {
+    -fx-border-color: #53B7B0;
+}
+
+.dark-theme .combo-box .list-cell,
+.dark-theme .combo-box .text-field,
+.dark-theme .date-picker .text-field {
+    -fx-text-fill: #E7EDF3;
+}
+
+.dark-theme .combo-box-popup .list-view,
+.dark-theme .combo-box-popup .list-view .list-cell,
+.dark-theme .date-picker-popup {
+    -fx-background-color: #1B2631;
+    -fx-text-fill: #E7EDF3;
+}
+
+.dark-theme .combo-box-popup .list-view .list-cell:filled:hover,
+.dark-theme .date-picker-popup > * > .day-cell:hover {
+    -fx-background-color: #2B3C49;
+    -fx-text-fill: #FFFFFF;
+}
+
+.dark-theme .date-picker-popup > .month-year-pane {
+    -fx-background-color: #152A38;
+}
+
+.dark-theme .date-picker-popup > * > .day-cell {
+    -fx-background-color: #1B2631;
+    -fx-text-fill: #DDE6ED;
+}
+
+.dark-theme .date-picker-popup > * > .previous-month,
+.dark-theme .date-picker-popup > * > .next-month,
+.dark-theme .date-picker-popup > * > .day-name-cell {
+    -fx-text-fill: #8393A1;
+}
+
+.dark-theme .data-table,
+.dark-theme .data-table .virtual-flow,
+.dark-theme .data-table .column-header-background,
+.dark-theme .data-table .column-header-background .filler,
+.dark-theme .data-table .column-header,
+.dark-theme .data-table .table-row-cell,
+.dark-theme .data-table .table-cell {
+    -fx-background-color: #1B2631;
+    -fx-control-inner-background: #1B2631;
+    -fx-text-fill: #DDE6ED;
+    -fx-border-color: #344351;
+}
+
+.dark-theme .data-table .table-row-cell:odd {
+    -fx-background-color: #202D39;
+}
+
+.dark-theme .data-table .table-row-cell:hover {
+    -fx-background-color: #293946;
+}
+
+.dark-theme .data-table .table-row-cell:selected,
+.dark-theme .data-table .table-row-cell:selected .table-cell {
+    -fx-background-color: #254B50;
+    -fx-text-fill: #FFFFFF;
+}
+
+.dark-theme .data-table .column-header .label {
+    -fx-text-fill: #A9B7C4;
+}
+
+.dark-theme .badge-level,
+.dark-theme .badge-present {
+    -fx-text-fill: #8DD5D0;
+    -fx-background-color: #213B40;
+    -fx-border-color: #356268;
+}
+
+.dark-theme .badge-pass {
+    -fx-text-fill: #8AD2AB;
+    -fx-background-color: #213B31;
+    -fx-border-color: #35654B;
+}
+
+.dark-theme .badge-fail,
+.dark-theme .badge-absent {
+    -fx-text-fill: #F0A59B;
+    -fx-background-color: #442C2D;
+    -fx-border-color: #704343;
+}
+
+.dark-theme .badge-late {
+    -fx-text-fill: #F1C578;
+    -fx-background-color: #423820;
+    -fx-border-color: #6B592D;
+}
+
+.dark-theme .badge-neutral,
+.dark-theme .mode-badge,
+.dark-theme .count-label {
+    -fx-text-fill: #B9C6D1;
+    -fx-background-color: #2A3742;
+    -fx-border-color: #435361;
+}
+
+.dark-theme .form-note {
+    -fx-background-color: #203B3D;
+    -fx-text-fill: #9BDED6;
+}
+
+.dark-theme .empty-hint,
+.dark-theme .login-hint {
+    -fx-text-fill: #A9B7C4;
+}
+
+.dark-theme .theme-toggle {
+    -fx-background-color: #263541;
+    -fx-border-color: #526575;
+    -fx-text-fill: #E5EDF3;
+}
+
+.dark-theme .theme-toggle:hover {
+    -fx-background-color: #344653;
+}
+
+.dark-theme .ghost-button {
+    -fx-background-color: #263541;
+    -fx-border-color: #526575;
+    -fx-text-fill: #E5EDF3;
+}
+
+.dark-theme .ghost-button:hover {
+    -fx-background-color: #344653;
+}
+
+.dark-theme .progress-bar > .track {
+    -fx-background-color: #2A3742;
+}
+
+.dark-theme .progress-bar > .bar {
+    -fx-background-color: #53B7B0;
+}
+
+.dark-theme .scroll-bar .thumb {
+    -fx-background-color: #526575;
+}
+
+.dark-theme .scroll-bar .thumb:hover,
+.dark-theme .scroll-bar .thumb:pressed {
+    -fx-background-color: #718797;
+}
+
+.app-dialog.dark-theme .label,
+.app-dialog.dark-theme {
+    -fx-background-color: #1B2631;
+    -fx-text-fill: #E7EDF3;
+}
+
+.dark-theme .button:disabled {
+    -fx-opacity: 0.62;
+}

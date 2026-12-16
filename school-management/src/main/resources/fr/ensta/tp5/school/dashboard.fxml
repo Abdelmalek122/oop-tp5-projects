@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="dashboardPage" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fr.ensta.tp5.school.ui.DashboardController"
+      styleClass="page" spacing="16.0" prefWidth="984.0" prefHeight="664.0">
+
+    
+    <HBox spacing="16.0">
+        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" spacing="2.0" minWidth="0.0">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="STUDENTS" styleClass="stat-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <StackPane styleClass="stat-icon, icon-teal" minWidth="30.0" minHeight="30.0" maxWidth="30.0" maxHeight="30.0">
+                    <Label text="S" styleClass="stat-icon-letter"/>
+                </StackPane>
+            </HBox>
+            <Label fx:id="studentCountLabel" text="0" styleClass="stat-number"/>
+            <Label text="Across CP, AI and SS years" styleClass="stat-caption"/>
+        </VBox>
+
+        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" spacing="2.0" minWidth="0.0">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="TEACHERS" styleClass="stat-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <StackPane styleClass="stat-icon, icon-amber" minWidth="30.0" minHeight="30.0" maxWidth="30.0" maxHeight="30.0">
+                    <Label text="T" styleClass="stat-icon-letter"/>
+                </StackPane>
+            </HBox>
+            <Label fx:id="teacherCountLabel" text="0" styleClass="stat-number"/>
+            <Label text="Faculty on file" styleClass="stat-caption"/>
+        </VBox>
+
+        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" spacing="2.0" minWidth="0.0">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="GRADES" styleClass="stat-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <StackPane styleClass="stat-icon, icon-ink" minWidth="30.0" minHeight="30.0" maxWidth="30.0" maxHeight="30.0">
+                    <Label text="G" styleClass="stat-icon-letter"/>
+                </StackPane>
+            </HBox>
+            <Label fx:id="gradeCountLabel" text="0" styleClass="stat-number"/>
+            <Label text="Marks out of 20" styleClass="stat-caption"/>
+        </VBox>
+
+        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" spacing="2.0" minWidth="0.0">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="PASS RATE" styleClass="stat-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <StackPane styleClass="stat-icon, icon-green" minWidth="30.0" minHeight="30.0" maxWidth="30.0" maxHeight="30.0">
+                    <Label text="\%" styleClass="stat-icon-letter"/>
+                </StackPane>
+            </HBox>
+            <Label fx:id="passRateLabel" text="—" styleClass="stat-number"/>
+            <Label fx:id="passRateCaption" text="No grades recorded yet" styleClass="stat-caption" wrapText="true"/>
+        </VBox>
+        <VBox styleClass="card, stat-card" HBox.hgrow="ALWAYS" spacing="2.0" minWidth="0.0">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="PRESENT TODAY" styleClass="stat-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <StackPane styleClass="stat-icon, icon-teal" minWidth="30.0" minHeight="30.0" maxWidth="30.0" maxHeight="30.0">
+                    <Label text="A" styleClass="stat-icon-letter"/>
+                </StackPane>
+            </HBox>
+            <Label fx:id="attendanceRateLabel" text="—" styleClass="stat-number"/>
+            <Label fx:id="attendanceCaption" text="No attendance recorded" styleClass="stat-caption" wrapText="true"/>
+        </VBox>
+    </HBox>
+
+    
+    <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card, panel-card" HBox.hgrow="ALWAYS" spacing="14.0" prefWidth="560.0" minWidth="0.0">
+            <VBox spacing="2.0">
+                <Label text="Students by level" styleClass="card-title"/>
+                <Label text="Student counts across CP1, CP2, AI and SS years." styleClass="card-subtitle" wrapText="true"/>
+            </VBox>
+            <VBox fx:id="levelRowsBox" spacing="14.0" VBox.vgrow="ALWAYS"/>
+            <Label styleClass="form-hint" wrapText="true"
+                   text="Bars show each level's share of all enrolled students."/>
+        </VBox>
+
+        <VBox styleClass="card, panel-card" HBox.hgrow="ALWAYS" spacing="10.0" prefWidth="380.0" minWidth="0.0">
+            <VBox spacing="2.0">
+                <Label text="Academic snapshot" styleClass="card-title"/>
+                <Label text="A grade passes at 10 / 20 or above." styleClass="card-subtitle"/>
+            </VBox>
+            <Label text="AVERAGE GRADE" styleClass="eyebrow">
+                <VBox.margin>
+                    <Insets top="6.0"/>
+                </VBox.margin>
+            </Label>
+            <Label fx:id="healthAverageLabel" text="—" styleClass="health-average"/>
+            <ProgressBar fx:id="passRateBar" progress="0.0" maxWidth="Infinity" styleClass="rate-bar"/>
+            <Label fx:id="healthSummaryLabel" styleClass="card-subtitle" wrapText="true"
+                   text="Pass rate appears once grades are recorded."/>
+            <HBox spacing="10.0">
+                <VBox styleClass="mini-stat, mini-pass" HBox.hgrow="ALWAYS" spacing="1.0">
+                    <Label fx:id="healthPassingLabel" text="0" styleClass="mini-number"/>
+                    <Label text="PASSING (≥ 10)" styleClass="mini-label"/>
+                </VBox>
+                <VBox styleClass="mini-stat, mini-fail" HBox.hgrow="ALWAYS" spacing="1.0">
+                    <Label fx:id="healthFailingLabel" text="0" styleClass="mini-number"/>
+                    <Label text="BELOW 10" styleClass="mini-label"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="healthEmptyLabel" styleClass="empty-hint" wrapText="true"
+                   text="No grades recorded yet. Add a grade on the Grades page to see the pass rate."/>
+        </VBox>
+    </HBox>
+</VBox>

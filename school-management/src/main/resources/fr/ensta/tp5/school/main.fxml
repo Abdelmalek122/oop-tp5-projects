@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainRoot" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="fr.ensta.tp5.school.ui.MainController"
+            styleClass="app-root" stylesheets="@app.css"
+            prefWidth="1280.0" prefHeight="780.0">
+    <fx:define>
+        <ToggleGroup fx:id="navGroup"/>
+    </fx:define>
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="240.0" minWidth="240.0" maxWidth="240.0" spacing="0.0">
+            <HBox alignment="CENTER_LEFT" spacing="11.0" styleClass="sidebar-brand">
+                <StackPane styleClass="sidebar-mark" minWidth="36.0" minHeight="36.0" maxWidth="36.0" maxHeight="36.0">
+                    <Label text="E" styleClass="sidebar-mark-letter"/>
+                </StackPane>
+                <VBox spacing="1.0">
+                    <Label text="ENSTA" styleClass="sidebar-kicker"/>
+                    <Label text="School Manager" styleClass="sidebar-title"/>
+                </VBox>
+            </HBox>
+
+            <Label text="WORKSPACE" styleClass="nav-heading"/>
+            <VBox spacing="6.0">
+                <ToggleButton fx:id="navDashboard" text="Dashboard" toggleGroup="$navGroup"
+                              onAction="#handleShowDashboard" styleClass="nav-button" maxWidth="Infinity">
+                    <graphic>
+                        <Label text="D" styleClass="nav-icon"/>
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="navStudents" text="Students" toggleGroup="$navGroup"
+                              onAction="#handleShowStudents" styleClass="nav-button" maxWidth="Infinity">
+                    <graphic>
+                        <Label text="S" styleClass="nav-icon"/>
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="navTeachers" text="Teachers" toggleGroup="$navGroup"
+                              onAction="#handleShowTeachers" styleClass="nav-button" maxWidth="Infinity">
+                    <graphic>
+                        <Label text="T" styleClass="nav-icon"/>
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="navGrades" text="Grades" toggleGroup="$navGroup"
+                              onAction="#handleShowGrades" styleClass="nav-button" maxWidth="Infinity">
+                    <graphic>
+                        <Label text="G" styleClass="nav-icon"/>
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="navAttendance" text="Attendance" toggleGroup="$navGroup"
+                              onAction="#handleShowAttendance" styleClass="nav-button" maxWidth="Infinity">
+                    <graphic>
+                        <Label text="A" styleClass="nav-icon"/>
+                    </graphic>
+                </ToggleButton>
+                <ToggleButton fx:id="navStudentOverview" text="Student overview" toggleGroup="$navGroup"
+                              onAction="#handleShowStudentOverview" styleClass="nav-button" maxWidth="Infinity">
+                    <graphic>
+                        <Label text="O" styleClass="nav-icon"/>
+                    </graphic>
+                </ToggleButton>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="10.0">
+                <ToggleButton fx:id="themeToggle" text="Dark mode" onAction="#handleThemeToggle"
+                              maxWidth="Infinity" styleClass="theme-toggle"/>
+                <Label text="LOCAL &amp; LIVE" styleClass="nav-heading"/>
+                <Label styleClass="sidebar-note" wrapText="true"
+                       text="Records are saved to CSV files after every change and update on screen instantly."/>
+                <Button fx:id="logoutButton" text="Log out" onAction="#handleLogout"
+                        maxWidth="Infinity" styleClass="logout-button"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox styleClass="main-area" spacing="0.0">
+            <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="topbar">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                    <Label fx:id="pageTitle" text="Dashboard" styleClass="page-title"/>
+                    <Label fx:id="pageSubtitle" text="Your school at a glance" styleClass="page-subtitle"/>
+                </VBox>
+                <Label fx:id="dateLabel" text="Tuesday 15 December 2026" styleClass="date-chip"/>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label fx:id="userInitialsLabel" text="SA" styleClass="avatar"/>
+                    <VBox spacing="1.0">
+                        <Label fx:id="userNameLabel" text="School Administrator" styleClass="user-name"/>
+                        <Label fx:id="userRoleLabel" text="Administrator" styleClass="user-role"/>
+                    </VBox>
+                </HBox>
+            </HBox>
+
+            <StackPane fx:id="contentArea" styleClass="content-area" VBox.vgrow="ALWAYS">
+                <fx:include fx:id="dashboard" source="dashboard.fxml"/>
+                <fx:include fx:id="students" source="students.fxml"/>
+                <fx:include fx:id="teachers" source="teachers.fxml"/>
+                <fx:include fx:id="grades" source="grades.fxml"/>
+                <fx:include fx:id="attendance" source="attendance.fxml"/>
+                <fx:include fx:id="studentOverview" source="student-overview.fxml"/>
+            </StackPane>
+        </VBox>
+    </center>
+</BorderPane>

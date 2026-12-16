@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox fx:id="teachersPage" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fr.ensta.tp5.school.ui.TeachersController"
+      styleClass="page" spacing="18.0" prefWidth="984.0" prefHeight="664.0">
+
+    
+    <VBox styleClass="card, form-card" prefWidth="340.0" minWidth="330.0" maxWidth="340.0" spacing="10.0">
+        <HBox alignment="TOP_LEFT" spacing="8.0">
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Teacher details" styleClass="card-title"/>
+                <Label text="Add a faculty member or edit the selected record." styleClass="card-subtitle" wrapText="true"/>
+            </VBox>
+            <Label fx:id="formModeLabel" text="NEW" styleClass="mode-badge"/>
+        </HBox>
+        <Label fx:id="formNote" styleClass="form-note" wrapText="true" maxWidth="Infinity"
+               visible="false" managed="false"/>
+
+        <VBox styleClass="form-fields" spacing="12.0">
+            <VBox spacing="5.0">
+                <Label text="Teacher ID" styleClass="field-label"/>
+                <TextField fx:id="teacherIdField" promptText="e.g. ENS-2026-01" styleClass="mono-input"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Full name" styleClass="field-label"/>
+                <TextField fx:id="teacherNameField" promptText="Samir Boudiaf"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Subject" styleClass="field-label"/>
+                <TextField fx:id="teacherSubjectField" promptText="Computer Science"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="teacherEmailField" promptText="samir@ensta.dz"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Phone (optional)" styleClass="field-label"/>
+                <TextField fx:id="teacherPhoneField" promptText="+33 6 12 34 56 78" styleClass="mono-input"/>
+                <Label styleClass="field-hint" text="7 to 15 digits; spaces, dots, hyphens and a leading + are allowed." wrapText="true"/>
+            </VBox>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Button fx:id="teacherSaveButton" text="Add teacher" onAction="#handleSave"
+                    styleClass="primary-button, action-grow" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button text="New" onAction="#handleNew" styleClass="ghost-button" minWidth="62.0"/>
+            <Button fx:id="teacherDeleteButton" text="Delete" onAction="#handleDelete"
+                    styleClass="danger-button" minWidth="72.0" disable="true"/>
+        </HBox>
+        <Label styleClass="form-hint" wrapText="true" maxWidth="Infinity"
+               text="Select a row to edit it — the ID stays locked while editing."/>
+    </VBox>
+
+    
+    <VBox styleClass="card, table-card" HBox.hgrow="ALWAYS" spacing="12.0">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Faculty directory" styleClass="card-title"/>
+                <Label text="Click a column header to sort, or a row to edit." styleClass="card-subtitle"/>
+            </VBox>
+            <Label fx:id="teacherCountLabel" text="Showing 0 of 0" styleClass="count-label"/>
+        </HBox>
+        <TextField fx:id="teacherSearchField" promptText="Search by name, ID, subject, phone or email…" styleClass="search-field"/>
+        <TableView fx:id="teacherTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+            <placeholder>
+                <Label fx:id="teacherPlaceholder" styleClass="table-placeholder" wrapText="true" maxWidth="330.0"/>
+            </placeholder>
+            <columns>
+                <TableColumn fx:id="teacherIdColumn" text="ID" prefWidth="74.0"/>
+                <TableColumn fx:id="teacherNameColumn" text="TEACHER" prefWidth="160.0"/>
+                <TableColumn fx:id="teacherSubjectColumn" text="SUBJECT" prefWidth="138.0"/>
+                <TableColumn fx:id="teacherEmailColumn" text="EMAIL" prefWidth="170.0"/>
+                <TableColumn fx:id="teacherPhoneColumn" text="PHONE" prefWidth="122.0"/>
+            </columns>
+        </TableView>
+    </VBox>
+</HBox>

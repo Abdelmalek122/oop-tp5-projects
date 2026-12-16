@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox fx:id="studentsPage" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fr.ensta.tp5.school.ui.StudentsController"
+      styleClass="page" spacing="18.0" prefWidth="984.0" prefHeight="664.0">
+
+    
+    <VBox styleClass="card, form-card" prefWidth="340.0" minWidth="330.0" maxWidth="340.0" spacing="10.0">
+        <HBox alignment="TOP_LEFT" spacing="8.0">
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Student details" styleClass="card-title"/>
+                <Label text="Enrol a new student or edit the selected record." styleClass="card-subtitle" wrapText="true"/>
+            </VBox>
+            <Label fx:id="formModeLabel" text="NEW" styleClass="mode-badge"/>
+        </HBox>
+        <Label fx:id="formNote" styleClass="form-note" wrapText="true" maxWidth="Infinity"
+               visible="false" managed="false"/>
+
+        <VBox styleClass="form-fields" spacing="11.0">
+            <VBox spacing="5.0">
+                <Label text="Student ID" styleClass="field-label"/>
+                <TextField fx:id="studentIdField" promptText="e.g. ENSTA-2026-01" styleClass="mono-input"/>
+            </VBox>
+            <HBox spacing="10.0">
+                <VBox spacing="5.0" HBox.hgrow="ALWAYS" prefWidth="150.0">
+                    <Label text="First name" styleClass="field-label"/>
+                    <TextField fx:id="studentFirstNameField" promptText="Yasmine"/>
+                </VBox>
+                <VBox spacing="5.0" HBox.hgrow="ALWAYS" prefWidth="150.0">
+                    <Label text="Last name" styleClass="field-label"/>
+                    <TextField fx:id="studentLastNameField" promptText="Benali"/>
+                </VBox>
+            </HBox>
+            <VBox spacing="5.0">
+                <Label text="Date of birth" styleClass="field-label"/>
+                <Label styleClass="field-hint" text="Between 01/01/1950 and today — format dd/mm/yyyy"/>
+                <DatePicker fx:id="studentDobPicker" promptText="dd/mm/yyyy" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="studentEmailField" promptText="yasmine@ensta.dz"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Class level" styleClass="field-label"/>
+                <ComboBox fx:id="studentLevelCombo" promptText="Select a level" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Button fx:id="studentSaveButton" text="Add student" onAction="#handleSave"
+                    styleClass="primary-button, action-grow" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button text="New" onAction="#handleNew" styleClass="ghost-button" minWidth="62.0"/>
+            <Button fx:id="studentDeleteButton" text="Delete" onAction="#handleDelete"
+                    styleClass="danger-button" minWidth="72.0" disable="true"/>
+        </HBox>
+        <Label styleClass="form-hint" wrapText="true" maxWidth="Infinity"
+               text="Select a row to edit it — the ID stays locked while editing."/>
+    </VBox>
+
+    
+    <VBox styleClass="card, table-card" HBox.hgrow="ALWAYS" spacing="12.0">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Student directory" styleClass="card-title"/>
+                <Label text="Click a column header to sort, or a row to edit." styleClass="card-subtitle"/>
+            </VBox>
+            <Label fx:id="studentCountLabel" text="Showing 0 of 0" styleClass="count-label"/>
+        </HBox>
+        <TextField fx:id="studentSearchField" promptText="Search by name, ID, level or email…" styleClass="search-field"/>
+        <TableView fx:id="studentTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+            <placeholder>
+                <Label fx:id="studentPlaceholder" styleClass="table-placeholder" wrapText="true" maxWidth="330.0"/>
+            </placeholder>
+            <columns>
+                <TableColumn fx:id="studentIdColumn" text="ID" prefWidth="78.0"/>
+                <TableColumn fx:id="studentNameColumn" text="STUDENT" prefWidth="166.0"/>
+                <TableColumn fx:id="studentLevelColumn" text="LEVEL" prefWidth="68.0"/>
+                <TableColumn fx:id="studentDobColumn" text="DATE OF BIRTH" prefWidth="112.0"/>
+                <TableColumn fx:id="studentEmailColumn" text="EMAIL" prefWidth="190.0"/>
+            </columns>
+        </TableView>
+    </VBox>
+</HBox>

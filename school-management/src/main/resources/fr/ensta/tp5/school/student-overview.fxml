@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="overviewPage" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fr.ensta.tp5.school.ui.StudentOverviewController"
+      styleClass="page overview-page" spacing="12.0" prefWidth="984.0" prefHeight="664.0">
+    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card overview-filter-card">
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label text="Student record" styleClass="field-label"/>
+            <ComboBox fx:id="studentCombo" promptText="Choose a student" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="4.0">
+            <Label text="From" styleClass="field-label"/>
+            <DatePicker fx:id="fromDatePicker" promptText="dd/mm/yyyy"/>
+        </VBox>
+        <VBox spacing="4.0">
+            <Label text="Through" styleClass="field-label"/>
+            <DatePicker fx:id="throughDatePicker" promptText="dd/mm/yyyy"/>
+        </VBox>
+        <VBox spacing="4.0">
+            <Label text=" " styleClass="field-label"/>
+            <HBox spacing="7.0">
+                <Button text="Apply dates" onAction="#handleApplyDates" styleClass="primary-button"/>
+                <Button text="Clear" onAction="#handleClearDates" styleClass="ghost-button"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12.0">
+        <VBox styleClass="card, overview-stat-card" HBox.hgrow="ALWAYS" spacing="4.0">
+            <Label text="OVERALL MARK" styleClass="stat-title"/>
+            <Label fx:id="averageLabel" text="— / 20" styleClass="overview-stat-value"/>
+            <Label fx:id="averageCaption" text="Select a student" styleClass="stat-caption"/>
+        </VBox>
+        <VBox styleClass="card, overview-stat-card" HBox.hgrow="ALWAYS" spacing="4.0">
+            <Label text="MARKS" styleClass="stat-title"/>
+            <Label fx:id="gradeCountLabel" text="—" styleClass="overview-stat-value"/>
+            <Label text="Recorded in selected range" styleClass="stat-caption"/>
+        </VBox>
+        <VBox styleClass="card, overview-stat-card" HBox.hgrow="ALWAYS" spacing="4.0">
+            <Label text="ATTENDANCE" styleClass="stat-title"/>
+            <Label fx:id="attendanceRateLabel" text="—" styleClass="overview-stat-value"/>
+            <Label fx:id="attendanceCaption" text="Select a student" styleClass="stat-caption" wrapText="true"/>
+        </VBox>
+        <VBox styleClass="card, overview-stat-card" HBox.hgrow="ALWAYS" spacing="4.0">
+            <Label text="ABSENCES" styleClass="stat-title"/>
+            <Label fx:id="absenceCountLabel" text="—" styleClass="overview-stat-value"/>
+            <Label fx:id="absenceCaption" text="Late: — · Excused: —" styleClass="stat-caption"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12.0" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card, panel-card overview-subject-card" spacing="9.0" prefWidth="350.0" minWidth="300.0">
+            <VBox spacing="2.0">
+                <Label text="Marks by subject" styleClass="card-title"/>
+                <Label text="Average and pass status in the selected range." styleClass="card-subtitle" wrapText="true"/>
+            </VBox>
+            <TableView fx:id="subjectTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                <placeholder><Label text="No marks in this range." styleClass="table-placeholder"/></placeholder>
+                <columns>
+                    <TableColumn fx:id="subjectColumn" text="SUBJECT" prefWidth="150.0"/>
+                    <TableColumn fx:id="subjectAverageColumn" text="AVG / 20" prefWidth="82.0"/>
+                    <TableColumn fx:id="subjectResultColumn" text="RESULT" prefWidth="82.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox styleClass="card, panel-card overview-timeline-card" spacing="9.0" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                    <Label text="Student timeline" styleClass="card-title"/>
+                    <Label fx:id="timelineSubtitle" text="Grade entry date and attendance date, newest first." styleClass="card-subtitle"/>
+                </VBox>
+                <Label fx:id="timelineCountLabel" text="0 records" styleClass="count-label"/>
+            </HBox>
+            <TableView fx:id="timelineTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                <placeholder><Label fx:id="timelinePlaceholder" text="Choose a student to see their history." styleClass="table-placeholder" wrapText="true"/></placeholder>
+                <columns>
+                    <TableColumn fx:id="timelineDateColumn" text="RECORDED / DATE" prefWidth="125.0"/>
+                    <TableColumn fx:id="timelineTypeColumn" text="TYPE" prefWidth="110.0"/>
+                    <TableColumn fx:id="timelineDetailColumn" text="RECORD" prefWidth="300.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

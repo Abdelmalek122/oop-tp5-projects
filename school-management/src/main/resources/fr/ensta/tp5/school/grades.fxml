@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox fx:id="gradesPage" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="fr.ensta.tp5.school.ui.GradesController"
+      styleClass="page" spacing="18.0" prefWidth="984.0" prefHeight="664.0">
+
+    
+    <VBox styleClass="card, form-card" prefWidth="340.0" minWidth="330.0" maxWidth="340.0" spacing="10.0">
+        <HBox alignment="TOP_LEFT" spacing="8.0">
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label text="Grade details" styleClass="card-title"/>
+                <Label text="Record a mark out of 20 for a student." styleClass="card-subtitle" wrapText="true"/>
+            </VBox>
+            <Label fx:id="formModeLabel" text="NEW" styleClass="mode-badge"/>
+        </HBox>
+        <Label fx:id="formNote" styleClass="form-note" wrapText="true" maxWidth="Infinity"
+               visible="false" managed="false"/>
+
+        <VBox styleClass="form-fields" spacing="12.0">
+            <Label fx:id="gradeIdHint" styleClass="code-note" wrapText="true" maxWidth="Infinity"
+                   text="Grade ID is generated automatically (G001, G002, …)"/>
+            <VBox spacing="5.0">
+                <Label text="Student" styleClass="field-label"/>
+                <ComboBox fx:id="gradeStudentCombo" promptText="Select a student" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Subject" styleClass="field-label"/>
+                <ComboBox fx:id="gradeSubjectCombo" promptText="e.g. Mathematics" editable="true" maxWidth="Infinity"/>
+                <Label styleClass="field-hint" wrapText="true"
+                       text="Pick a suggestion or type a new subject. Several grades in the same subject are allowed."/>
+            </VBox>
+            <VBox spacing="5.0">
+                <Label text="Score (out of 20)" styleClass="field-label"/>
+                <TextField fx:id="gradeScoreField" promptText="0 – 20, e.g. 14.5" styleClass="mono-input"/>
+                <Label styleClass="field-hint" wrapText="true" text="Decimals and a decimal comma are accepted (13,5)."/>
+            </VBox>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <Button fx:id="gradeSaveButton" text="Add grade" onAction="#handleSave"
+                    styleClass="primary-button, action-grow" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <Button text="New" onAction="#handleNew" styleClass="ghost-button" minWidth="62.0"/>
+            <Button fx:id="gradeDeleteButton" text="Delete" onAction="#handleDelete"
+                    styleClass="danger-button" minWidth="72.0" disable="true"/>
+        </HBox>
+        <Label styleClass="form-hint" wrapText="true" maxWidth="Infinity"
+               text="Select a row to edit it — grade IDs are generated and never change."/>
+    </VBox>
+
+    
+    <VBox HBox.hgrow="ALWAYS" spacing="14.0">
+        <VBox styleClass="card, table-card" VBox.vgrow="ALWAYS" spacing="12.0">
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                    <Label text="Grade book" styleClass="card-title"/>
+                    <Label text="Click a column header to sort, or a row to edit." styleClass="card-subtitle"/>
+                </VBox>
+                <Label fx:id="gradeCountLabel" text="Showing 0 of 0" styleClass="count-label"/>
+            </HBox>
+            <TextField fx:id="gradeSearchField" promptText="Search by student name, student ID or subject…" styleClass="search-field"/>
+            <TableView fx:id="gradeTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                <placeholder>
+                    <Label fx:id="gradePlaceholder" styleClass="table-placeholder" wrapText="true" maxWidth="330.0"/>
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="gradeStudentColumn" text="STUDENT" prefWidth="232.0"/>
+                    <TableColumn fx:id="gradeSubjectColumn" text="SUBJECT" prefWidth="196.0"/>
+                    <TableColumn fx:id="gradeScoreColumn" text="SCORE" prefWidth="84.0"/>
+                    <TableColumn fx:id="gradeResultColumn" text="RESULT" prefWidth="112.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <HBox styleClass="card, average-card" alignment="CENTER_LEFT" spacing="18.0">
+            <VBox spacing="3.0" HBox.hgrow="ALWAYS" minWidth="0.0">
+                <Label text="STUDENT AVERAGE" styleClass="eyebrow"/>
+                <Label fx:id="averageTitle" text="Student average" styleClass="average-title" minWidth="0.0"/>
+                <Label fx:id="averageCaption" styleClass="card-subtitle"
+                       text="Select a student in the form to see their average and pass status."/>
+            </VBox>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label fx:id="averageValue" text="— / 20" styleClass="average-value"/>
+                <Label fx:id="averageBadge" text="NO STUDENT" styleClass="badge, badge-neutral, average-badge"/>
+            </HBox>
+        </HBox>
+    </VBox>
+</HBox>
